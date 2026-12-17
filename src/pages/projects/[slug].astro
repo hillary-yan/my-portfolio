@@ -46,28 +46,54 @@ const projects: Record<string, Project> = {
     meta: '2026 – Marketing Campaigns · Visual Design · Web Design · Social Content',
     summary: [
       {
-        text: `At CMU College of Makeup Art & Design, I create digital, print, and video content that showcases student talent, promotes programs, and supports recruitment and campus events. My work spans posters, brochures, social content, and responsive web pages, including eight page redesigns using Beaver Builder, HTML, CSS, and Claude-assisted development. Working with internal teams and external partners, I connect consistent visual communication with marketing across social, email, and web.
-Beyond creating visual assets, I support campaign planning and execution to connect prospective students with CMU’s programs, student work, and events.`,
+        text: `At CMU College of Makeup Art & Design, I create digital, print, and video content that showcases student talent, promotes programs, and supports recruitment and campus events. My work includes posters, brochures, social content, and responsive web pages, which I build and redesign using Beaver Builder, HTML, CSS, and Claude-assisted development. I collaborate with internal teams and external partners to keep our visual identity consistent across social, email, and web. I also contribute to campaign planning and Meta and Google advertising, working within the agency-led schedule to introduce fresh creative and shift focus to priority programs.`,
       },
     ],
     sections: [
       {
-        heading: 'Brochure',
-        body: [''],
+        title: `NO AI MAKEUP. NEVER HAS. NEVER WILL.`,
+        body: [`
+A campaign for hands-on makeup artistry CMU College of Makeup Art & Design, 2026 Concept-to-delivery case study. 
+
+Designer: Gigi
+Marketing: Lynda, Gigi
+Photographer: Michael`],
+
         media: [
-          { src: '/previews/CMU Billboard.webp', alt: 'CMU Billboard' },
           { src: '/previews/CMU1.webp', alt: 'CMU 1' },
-          { src: '/previews/CMU2.webp', alt: 'CMU 2' },
-          { src: '/previews/CMU3.webp', alt: 'CMU 3' },
-          { src: '/previews/CMU4.webp', alt: 'CMU 4' },
-          { src: '/previews/CMU5.webp', alt: 'CMU 5' },
-          { src: '/previews/CMU6.webp', alt: 'CMU 6' },
-          { src: '/previews/CMU7.webp', alt: 'CMU 7' },
-          { src: '/previews/CMU8.webp', alt: 'CMU 8' },
-          { src: '/previews/CMU9.webp', alt: 'CMU 9' },
           
         ],
       },
+{
+  heading: 'The Challenge',
+  body: [
+    'In an age of generated images, CMU College of Makeup Art & Design wanted to restate a simple position: not everything can be replaced by AI. The school needed a piece that could introduce itself to industry partners, prospective students, and the wider public, and open up more opportunities for its hands-on artists.',
+  ],
+},
+{
+  heading: 'My role',
+  body: [
+    'I led the visual direction and design of the brochure and extended the concept into a billboard concept, working with the marketing team and photographer.',
+  ],
+},
+{
+  heading: 'A position we can stand behind',
+  body: [
+    'The school uses AI for research and exploration. What appears on the face is made by hand. The campaign says exactly that.',
+  ],
+  media: [
+    { src: '/previews/CMU Billboard.webp', alt: 'CMU Billboard' },
+    { src: '/previews/CMU1.webp', alt: 'CMU 1' },
+    { src: '/previews/CMU2.webp', alt: 'CMU 2' },
+    { src: '/previews/CMU3.webp', alt: 'CMU 3' },
+    { src: '/previews/CMU4.webp', alt: 'CMU 4' },
+    { src: '/previews/CMU5.webp', alt: 'CMU 5' },
+    { src: '/previews/CMU6.webp', alt: 'CMU 6' },
+    { src: '/previews/CMU7.webp', alt: 'CMU 7' },
+    { src: '/previews/CMU8.webp', alt: 'CMU 8' },
+    { src: '/previews/CMU9.webp', alt: 'CMU 9' },
+  ],
+},
       {
       heading: 'Events',
         body: [''],
@@ -89,15 +115,6 @@ Beyond creating visual assets, I support campaign planning and execution to conn
             src: '/templates/cmu-global-ai-arts.html',
             alt: 'CMU Global AI Arts website template',
           },
-        ],
-      },
-      {
-      heading: 'Student Opportunities & Program Marketing',
-        body: [
-          'Connecting Students with Clients',
-          'Plan seasonal makeup events, including Christmas initiatives, that invite clients to book services with CMU students. These events showcase student talent, provide hands-on client experience, and create opportunities for freelance work.',
-          'Promoting Programs Across Digital Channels',
-          'Support program promotion through Meta and Google advertising, building on the existing agency-led campaign schedule while introducing new creative approaches and adjusting promotional priorities to highlight selected programs.',
         ],
       },
     ],
@@ -325,12 +342,19 @@ function summaryPartsToHtml(parts: SummaryPart[]): string {
           <div class="mt-10 space-y-12">
             {project.sections.map((s) => (
               <section class="space-y-4">
-                <h2 class="text-xs tracking-[0.18em] uppercase text-gray-500">{s.heading}</h2>
-                <div class="space-y-3">
-                  {s.body.map((p) => (
-                    <p class="text-sm text-gray-800 leading-6">{p}</p>
-                  ))}
-                </div>
+  <h2 class="text-xs tracking-[0.18em] uppercase text-gray-500">{s.heading}</h2>
+
+  {s.title && (
+    <h3 class="text-2xl md:text-s font-semibold tracking-tight text-gray-900">
+      {s.title}
+    </h3>
+  )}
+
+  <div class="space-y-3">
+    {s.body.map((p) => (
+      <p class="text-sm text-gray-800 leading-6 whitespace-pre-line">{p}</p>
+    ))}
+  </div>
 
                 {s.media && (
   <div class="space-y-4 pt-2">
